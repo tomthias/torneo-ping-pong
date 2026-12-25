@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Torneo di ping pong</title>
+<meta name="description" content="Cugini e parenti, Natale 2026. Iscriviti in dieci secondi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#D6402B">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Torneo di ping pong: ti iscrivi?">
+<meta property="og:description" content="Cugini e parenti, Natale 2026. Iscriviti in dieci secondi.">
+<meta property="og:url" content="https://tomthias.github.io/torneo-ping-pong/">
+<meta property="og:image" content="https://tomthias.github.io/torneo-ping-pong/anteprima.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='%231B5196'/><circle cx='5' cy='5' r='3' fill='%23FFFDF6'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@500;700&display=swap">
+<style>
+:root{--red:#D6402B;--deep:#8E2417;--blue:#1B5196;--ink:#123B6B;--paper:#FFFDF6;--sun:#FFC93C}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--red);color:var(--paper);font:500 18px/1.45 "Bricolage Grotesque",system-ui,sans-serif;padding:28px 16px 40px}
+main{max-width:560px;margin:auto}
+h1{font:400 clamp(64px,21vw,132px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}
+.sub{font-size:24px;font-weight:700;margin:0 0 30px}
+form{position:relative;background:var(--blue);border:6px solid var(--paper);box-shadow:0 8px 0 var(--deep);padding:26px 20px 28px}
+label,legend{font-weight:700;font-size:20px;padding:0;margin-bottom:8px;display:block}
+input[type=text]{width:100%;font-family:inherit;font-size:22px;font-weight:700;color:var(--ink);background:var(--paper);border:0;border-radius:5px;padding:15px 14px}
+fieldset{border:0;padding:0;margin:26px 0 28px;display:grid;gap:8px}
+.o{position:relative;margin:0;font-size:18px}
+.o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.o span{display:block;border:2px solid #ffffff80;border-radius:5px;padding:12px 14px}
+.o input:checked+span{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.o input:focus-visible+span,input[type=text]:focus-visible,button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+button{font:700 21px/1.2 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;border:0;border-radius:5px}
+.go{width:100%;padding:18px;background:var(--sun);color:#2b1d00}
+.go:active{transform:translateY(2px)}
+.err{margin:8px 0 0;font-weight:700;color:var(--sun)}
+.done{margin-top:22px;padding-top:20px;border-top:2px solid #ffffff4d}
+.done p{margin:0 0 14px}
+.copy{font-size:18px;padding:12px 16px;background:var(--paper);color:var(--ink)}
+.rules{margin:34px 0 0;padding:0;list-style:none}.rules li+li{margin-top:6px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Torneo di ping pong</h1>
+<p class="sub">Cugini e parenti, Natale 2026</p>
+<form id="f" novalidate>
+  <label for="n">Come ti chiami?</label>
+  <input id="n" type="text" autocomplete="given-name" maxlength="40" aria-describedby="e">
+  <p class="err" id="e" role="alert" hidden>Scrivi il tuo nome per iscriverti.</p>
+  <fieldset><legend>Quanto sei forte?</legend>
+    <label class="o"><input type="radio" name="l" value="Faccio schifo"><span>Faccio schifo</span></label>
+    <label class="o"><input type="radio" name="l" value="Me la cavo" checked><span>Me la cavo</span></label>
+    <label class="o"><input type="radio" name="l" value="Vinco io"><span>Vinco io</span></label>
+  </fieldset>
+  <button class="go">Iscriviti su WhatsApp</button>
+  <div class="done" id="d" role="status" hidden>
+    <p>Manca un passo: in WhatsApp scegli la chat di famiglia e invia il messaggio. L'iscrizione vale quando l'hai inviato.</p>
+    <button class="copy" type="button" id="c">Copia il messaggio</button>
+  </div>
+</form>
+<ul class="rules"><li>Set a 11 punti, con 2 di scarto.</li><li>Tabellone a eliminazione diretta, con finale per il terzo posto.</li></ul>
+</main><script>
+const $=i=>document.getElementById(i);let msg='';
+$('f').addEventListener('submit',ev=>{ev.preventDefault();
+  const n=$('n').value.trim().replace(/\s+/g,' ');$('e').hidden=!!n;$('n').setAttribute('aria-invalid',String(!n));
+  if(!n){$('n').focus();return}
+  msg='🏓 Mi iscrivo al torneo di ping pong!\nNome: '+n+'\nLivello: '+new FormData($('f')).get('l');
+  $('d').hidden=false;$('c').textContent='Copia il messaggio';
+  const u='https://wa.me/?text='+encodeURIComponent(msg);
+  if(!window.open(u,'_blank'))location.href=u;
+});
+$('n').addEventListener('input',()=>{$('e').hidden=true;$('n').removeAttribute('aria-invalid')});
+$('c').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);$('c').textContent='Copiato'}catch{prompt('Copia il messaggio:',msg)}});
+</script></body></html>
